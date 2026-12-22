@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Maps Results Collector</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header><h1>Maps Results Collector</h1><span id="badge" class="badge">Ready</span></header>
+
+<main>
+<p id="hint" class="notice" hidden></p>
+
+<section id="status" aria-live="polite">
+  <p class="count"><strong id="count">0</strong> <span id="countLabel">places</span></p>
+  <p id="line" class="line"></p>
+  <p id="sub" class="sub"></p>
+  <ul id="warnings" class="warnings"></ul>
+</section>
+
+<div class="row">
+  <button id="start" class="primary">Start scraping</button>
+  <button id="resume" hidden>Resume</button>
+  <button id="stop" hidden>Stop</button>
+</div>
+<div id="ask" class="notice" hidden>
+  <p id="askText"></p>
+  <div class="row"><button id="askA"></button><button id="askB"></button><button id="askC">Cancel</button></div>
+</div>
+
+<fieldset id="options">
+  <legend>What to collect</legend>
+  <label class="field">Search for <input id="query" type="text" placeholder="hospitals" autocomplete="off"></label>
+  <label class="field">Area <input id="where" type="text" placeholder="Thokar Niaz Baig, Lahore" autocomplete="off">
+    <small>Searches only inside the boundary Google Maps draws around this area. Leave empty to use the map as it is.</small></label>
+  <label class="field">At most, places <input id="maxPlaces" type="number" min="0" max="100000" value="0"><small>0 = all places in the area</small></label>
+
+  <label class="check" id="areaRow"><input id="area" type="checkbox"> <span><b>Scan the whole visible map</b><small>Searches small parts of the map one by one. Finds more than one search can show, but takes longer.</small></span></label>
+  <details>
+    <summary>Map parts</summary>
+    <div class="two">
+      <label class="field">Smallest part (metres) <input id="minCell" type="number" min="100" max="5000" step="50" value="300"></label>
+      <label class="field">At most, parts <input id="maxCells" type="number" min="1" max="5000" value="150"></label>
+    </div>
+  </details>
+
+  <label class="check"><input id="reviews" type="checkbox"> <span><b>Reviews</b><small>Opens every place, a few seconds each. Google shows few or none if you are not signed in.</small></span></label>
+  <div class="more" data-for="reviews" hidden>
+    <label class="field">At most, reviews per place <input id="maxReviews" type="number" min="1" max="1000" value="20"></label>
+  </div>
+
+  <label class="check"><input id="emails" type="checkbox"> <span><b>Emails and social links</b><small>Reads the websites of the businesses. Chrome asks for permission first.</small></span></label>
+</fieldset>
+
+<section>
+  <h2>Save</h2>
+  <div class="row">
+    <button id="xlsx" disabled>Excel (.xlsx)</button>
+    <button id="csv" disabled>Places (.csv)</button>
+    <button id="csvReviews" disabled>Reviews (.csv)</button>
+  </div>
+  <p id="saved" class="sub"></p>
+</section>
+
+<section id="latest" hidden>
+  <h2>Latest places</h2>
+  <ul id="list"></ul>
+</section>
+<button id="clear" class="quiet" hidden>Delete saved results</button>
+</main>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

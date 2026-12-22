@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Maps Results Collector",
+  "version": "1.0.0",
+  "description": "Collects the places of your own Google Maps search and saves them as CSV or Excel files on your computer.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "alarms"],
+  "host_permissions": [
+    "https://www.google.com/maps/*",
+    "https://www.google.com.pk/maps/*",
+    "https://maps.google.com/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Open Maps Results Collector" },
+  "side_panel": { "default_path": "panel/panel.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*", "https://www.google.com.pk/maps/*", "https://maps.google.com/*"],
+      "js": ["content/hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.google.com/maps/*", "https://www.google.com.pk/maps/*", "https://maps.google.com/*",
+        "https://www.google.com/sorry/*", "https://www.google.com.pk/sorry/*", "https://consent.google.com/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

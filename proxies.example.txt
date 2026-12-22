@@ -1,0 +1,15 @@
+# One proxy per line. Lines starting with # are ignored.
+# Rename this file to proxies.txt and run with:  --proxies proxies.txt
+#
+# Any of these formats works:
+#   host:port
+#   host:port:username:password
+#   username:password@host:port
+#   http://username:password@host:port
+#   socks5://username:password@host:port
+#
+# Examples (not real):
+# gate.example-proxy.com:7000:myuser-session-a1:mypassword
+# gate.example-proxy.com:7000:myuser-session-a2:mypassword
+# gate.example-proxy.com:7000:myuser-session-a3:mypassword
+# gate.example-proxy.com:7000:myuser-session-a4:mypassword
